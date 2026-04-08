@@ -6,7 +6,7 @@ import '../widgets/onboarding/onboarding_page.dart';
 import '../widgets/onboarding/onboarding_slide1.dart';
 import '../widgets/onboarding/onboarding_slide2.dart';
 import '../widgets/onboarding/onboarding_slide3.dart';
-import 'home_screen.dart';
+import 'main_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -29,10 +29,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   @override
   void initState() {
     super.initState();
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-    ));
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+      ),
+    );
 
     _illustrationController = AnimationController(
       vsync: this,
@@ -88,7 +90,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   void _goHome() {
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
-        pageBuilder: (_, __, ___) => const HomeScreen(),
+        pageBuilder: (_, __, ___) => const MainScreen(),
         transitionsBuilder: (_, anim, __, child) =>
             FadeTransition(opacity: anim, child: child),
         transitionDuration: const Duration(milliseconds: 400),
@@ -148,7 +150,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             ],
           ),
           Positioned(
-            left: 0, right: 0, bottom: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
             child: OnboardingBottomBar(
               currentPage: _currentPage,
               totalPages: 3,
