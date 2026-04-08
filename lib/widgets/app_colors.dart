@@ -11,4 +11,5 @@ class AppColors {
   static const Color greyBorder = Color(0xFFE0E0E0);
   static const Color danger = Color(0xFFD32F2F);
   static const Color textSecondary = Color(0xFF616161);
+  static const Color background = Color(0xFFF7F8FA);
 }
